@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM node:24-bookworm-slim AS build
+FROM node:24.24.0-bookworm-slim AS build
 WORKDIR /workspace
 RUN npm install --global pnpm@11.10.0
 COPY . .
@@ -10,7 +10,7 @@ ARG SOURCE_REVISION
 RUN SOURCE_DIGEST="$(find apps packages tools content -type f ! -path '*/node_modules/*' ! -path '*/dist/*' -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -c1-16)" \
     && FAF_BUILD_HASH="${SOURCE_REVISION:-$SOURCE_DIGEST}" pnpm --filter @faf/game build
 
-FROM node:24-bookworm-slim AS runtime
+FROM node:24.24.0-bookworm-slim AS runtime
 WORKDIR /app
 ENV NODE_ENV=production
 COPY --from=build --chown=node:node /workspace/apps/game/dist ./payload
